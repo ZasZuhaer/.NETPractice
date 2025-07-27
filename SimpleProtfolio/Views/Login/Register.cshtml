@@ -1,0 +1,54 @@
+﻿
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+<h4>Create an account</h4>
+<form method="post">
+    <label for="Name">Full Name:</label>
+    <input type="text" name="Name" placeholder="Enter your full name" class="form-control" />
+    <span class="text-danger">@Html.ValidationMessage("Name")</span>
+    <br />
+    <label for="Username">Username:</label>
+    <input type="text" name="Username" placeholder="Enter your desired username" class="form-control"/>
+    <label>@Html.ValidationMessage("Username")</label>
+    <br />
+    <label for="Email">Email:</label>
+    <input type="text" name="Email" placeholder="Enter your email" class="form-control"/>
+    <label>@Html.ValidationMessage("Email")</label>
+    <br />
+    <label for="Password">Password:</label>
+    <input type="password" name="Password" placeholder="Must contain at least 8 characters" class="form-control"/>
+    <label>@Html.ValidationMessage("Password")</label>
+    <br />
+    <br />
+    <label for="Gender">Gender:</label>
+    <input type="radio" name="Gender" value="Male" />Male
+    <input type="radio" name="Gender" value="Female" />Female
+    <label>@Html.ValidationMessage("Gender")</label>
+    <br />
+    <label for="date">Date of Birth:</label>
+    <input type="date" name="DOB" />
+    <label>@Html.ValidationMessage("DOB")</label>
+    <br />
+    <label for="Hobbies[]">Select your hobbies:</label>
+    <input type="checkbox" name="Hobbies[]" value="Bike" />Bike
+    <input type="checkbox" name="Hobbies[]" value="Car" />Car
+    <input type="checkbox" name="Hobbies[]" value="Gardening" />Gardening
+    <input type="checkbox" name="Hobbies[]" value="Gym" />Gym
+    <input type="checkbox" name="Hobbies[]" value="Gaming" />Gaming
+    <label>@Html.ValidationMessage("Hobbies")</label>
+    <br />
+    <label for="Profession">Choose your profession:</label>
+    <select name="Profession">
+        <option selected disabled>---Select---</option>
+        <option value="Job">Job</option>
+        <option value="Business">Business</option>
+        <option value="Student">Student</option>
+    </select>
+    <label>@Html.ValidationMessage("Profession")</label>
+    <br />
+    <input type="submit" name="Submit" value="Submit" />
+
+</form>

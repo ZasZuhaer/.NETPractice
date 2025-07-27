@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "Instagram";
+    Layout = "~/Views/Shared/_BioLayout.cshtml";
+}
+
+<h2>Instagram</h2>
+<h5>Clicking the "Instagram" tab should redirect to another link</h5>
+<h5>@ViewBag.Text</h5>
+<br />
+<h5>Well, now we have to click here manually: <a href="@ViewBag.Link">Instagram</a> or let's check the table below:</h5>
+
+<table class="table-bordered">
+    <tr>
+        <th class="align-middle p-3">Website</th>
+        <th class="align-middle p-3">Username</th>
+        <th class="align-middle p-3">URL</th>
+    </tr>
+    @{
+        foreach (var link in Model)
+        {
+        <tr>
+            <td class="align-middle p-3">@link.Website</td>
+            <td class="align-middle p-3">@link.Username</td>
+            <td class="align-middle p-3"><a href="@link.Url">@link.Url</a></td>
+        </tr>
+        }
+    }
+</table>
