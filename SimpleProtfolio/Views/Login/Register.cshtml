@@ -4,50 +4,91 @@
     Layout = "~/Views/Shared/_LoginLayout.cshtml";
 }
 
+@{ 
+    //functions of autofilling
+    bool genderSelectionCheck(string gender)
+    {
+        if (Model.Gender != null && Model.Gender.Equals(gender))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    bool hobbiesSelectionCheck(string hobby)
+    {
+        if(Model.Hobbies != null)
+        {
+            foreach(var item in Model.Hobbies)
+            {
+                if (hobby.Equals(item))
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    bool professionSelectionCheck(string profession)
+    {
+        if(Model.Profession != null & profession.Equals(Model.Profession))
+        {
+            return true;
+        }
+        return false;
+    }
+
+}
+
+
 <h4>Create an account</h4>
 <form method="post">
     <label for="Name">Full Name:</label>
-    <input type="text" name="Name" placeholder="Enter your full name" class="form-control" />
+    <input type="text" name="Name" placeholder="Enter your full name" value="@Model.Name" class="form-control" />
     <span class="text-danger">@Html.ValidationMessage("Name")</span>
     <br />
     <label for="Username">Username:</label>
-    <input type="text" name="Username" placeholder="Enter your desired username" class="form-control"/>
-    <label>@Html.ValidationMessage("Username")</label>
+    <input type="text" name="Username" placeholder="Enter your desired username" value="@Model.Username" class="form-control" />
+    <span class="text-danger">@Html.ValidationMessage("Username")</span>
     <br />
     <label for="Email">Email:</label>
-    <input type="text" name="Email" placeholder="Enter your email" class="form-control"/>
-    <label>@Html.ValidationMessage("Email")</label>
+    <input type="text" name="Email" placeholder="Enter your email" value="@Model.Email" class="form-control" />
+    <span class="text-danger">@Html.ValidationMessage("Email")</span>
     <br />
     <label for="Password">Password:</label>
-    <input type="password" name="Password" placeholder="Must contain at least 8 characters" class="form-control"/>
-    <label>@Html.ValidationMessage("Password")</label>
-    <br />
+    <input type="password" name="Password" placeholder="Must contain at least 8 characters" value="@Model.Password" class="form-control" />
+    <span class="text-danger">@Html.ValidationMessage("Password")</span>
     <br />
     <label for="Gender">Gender:</label>
-    <input type="radio" name="Gender" value="Male" />Male
-    <input type="radio" name="Gender" value="Female" />Female
-    <label>@Html.ValidationMessage("Gender")</label>
+    <input type="radio" name="Gender" value="Male" checked=@genderSelectionCheck("Male")/>Male
+    <input type="radio" name="Gender" value="Female" checked=@genderSelectionCheck("Female")/>Female
+    <br />
+    <span class="text-danger">@Html.ValidationMessage("Gender")</span>
     <br />
     <label for="date">Date of Birth:</label>
-    <input type="date" name="DOB" />
-    <label>@Html.ValidationMessage("DOB")</label>
+    <input type="date" name="DOB" value="2025-12-30"/>  @*yyyy-MM-dd*@
+    <br />
+    <span class="text-danger">@Html.ValidationMessage("DOB")</span>
     <br />
     <label for="Hobbies[]">Select your hobbies:</label>
-    <input type="checkbox" name="Hobbies[]" value="Bike" />Bike
-    <input type="checkbox" name="Hobbies[]" value="Car" />Car
-    <input type="checkbox" name="Hobbies[]" value="Gardening" />Gardening
-    <input type="checkbox" name="Hobbies[]" value="Gym" />Gym
-    <input type="checkbox" name="Hobbies[]" value="Gaming" />Gaming
-    <label>@Html.ValidationMessage("Hobbies")</label>
+    <input type="checkbox" name="Hobbies[]" value="Bike" checked=@hobbiesSelectionCheck("Bike")/>Bike
+    <input type="checkbox" name="Hobbies[]" value="Car" checked=@hobbiesSelectionCheck("Car")/>Car
+    <input type="checkbox" name="Hobbies[]" value="Gardening" checked=@hobbiesSelectionCheck("Gardening")/>Gardening
+    <input type="checkbox" name="Hobbies[]" value="Gym" checked=@hobbiesSelectionCheck("Gym")/>Gym
+    <input type="checkbox" name="Hobbies[]" value="Gaming" checked=@hobbiesSelectionCheck("Gaming")/>Gaming
+    <br />
+    <span class="text-danger">@Html.ValidationMessage("Hobbies")</span>
     <br />
     <label for="Profession">Choose your profession:</label>
     <select name="Profession">
         <option selected disabled>---Select---</option>
-        <option value="Job">Job</option>
-        <option value="Business">Business</option>
-        <option value="Student">Student</option>
+        <option selected=@professionSelectionCheck("Job") value="Job">Job</option>
+        <option selected=@professionSelectionCheck("Business") value="Business">Business</option>
+        <option selected=@professionSelectionCheck("Student") value="Student">Student</option>
     </select>
-    <label>@Html.ValidationMessage("Profession")</label>
+    <br />
+    <span class="text-danger">@Html.ValidationMessage("Profession")</span>
     <br />
     <input type="submit" name="Submit" value="Submit" />
 

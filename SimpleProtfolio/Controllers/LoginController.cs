@@ -20,10 +20,10 @@ namespace SimpleProtfolio.Controllers
             return View(new User());
         }
         [HttpPost]
-        public ActionResult Register(User trialed)
+        public ActionResult Register(User trialed) //receive value from form
         {
             if (ModelState.IsValid) {
-                RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Login"); //don't forget to use return keyword
             }
             return View(trialed);
         }
