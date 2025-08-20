@@ -1,0 +1,74 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Account Registration</h2>
+    <form method="post">
+        <!-- Name -->
+        <div class="mb-3">
+            <label for="name" class="form-label">Full Name*</label>
+            <input type="text" class="form-control" name="name" value="@Model.name">
+            <span class="text-danger">@Html.ValidationMessage("name")</span>
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label for="username" class="form-label">Username*</label>
+            <input type="text" class="form-control" name="username" value="@Model.username">
+            <span class="text-danger">@Html.ValidationMessage("username")</span>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label for="email" class="form-label">Email*</label>
+            <input type="email" class="form-control" name="email" value="@Model.email">
+            <span class="text-danger">@Html.ValidationMessage("email")</span>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label for="password" class="form-label">Password*</label>
+            <input type="password" class="form-control" name="password" value="@Model.password">
+            <span class="text-danger">@Html.ValidationMessage("password")</span >
+        </div>
+
+        <!-- Date of Birth -->
+        @{ 
+            string DobValue = Model.date_of_birth.ToString("yyyy-MM-dd");
+            if (DobValue.Equals("0001-01-01"))
+            {
+                DobValue = "";
+            }
+        }
+
+        <div class="mb-3">
+            <label for="dob" class="form-label">Date of Birth*</label>
+            <input type="date" class="form-control" name="date_of_birth" value="@DobValue">
+            <span class="text-danger">@Html.ValidationMessage("date_of_birth")</span >
+        </div>
+
+        <!-- Phone (optional) -->
+        <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="tel" class="form-control" name="phone" value="@Model.phone">
+        </div>
+
+        <!-- Address (optional) -->
+        <div class="mb-3">
+            <label for="address" class="form-label">Address</label>
+            <textarea class="form-control" name="address" rows="3"></textarea>
+        </div>
+
+        <!-- Photo (optional) -->
+        <div class="mb-3">
+            <label for="photo" class="form-label">Upload Photo</label>
+            <input class="form-control" type="file" name="photo" accept="image/*">
+        </div>
+
+        <!-- Submit Button -->
+        <input type="submit" class="btn btn-primary" name="submit" value="Submit" />
+    </form>
+</div>
+
