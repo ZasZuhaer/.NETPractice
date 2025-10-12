@@ -7,7 +7,7 @@ using System.Web;
 
 namespace CuslidatorsDbFirst.DTOs
 {
-    public class User
+    public class UserDTO
     {
         public int id { get; set; }
         [Required]

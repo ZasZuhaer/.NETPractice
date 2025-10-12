@@ -1,0 +1,11 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<h4>Event Registration</h4>
+@{ foreach(var item in Model){
+        <input type="checkbox" /> @item.name
+}}

@@ -79,3 +79,5 @@ D:\ASP.NET\CuslidatorsDbFirst\obj\Debug\CuslidatorsDbFirst.csproj.CoreCompileInp
 D:\ASP.NET\CuslidatorsDbFirst\obj\Debug\Cuslidat.084B0FC5.Up2Date
 D:\ASP.NET\CuslidatorsDbFirst\obj\Debug\CuslidatorsDbFirst.dll
 D:\ASP.NET\CuslidatorsDbFirst\obj\Debug\CuslidatorsDbFirst.pdb
+D:\ASP.NET\CuslidatorsDbFirst\bin\AutoMapper.dll
+D:\ASP.NET\CuslidatorsDbFirst\bin\AutoMapper.xml
